@@ -1,0 +1,91 @@
+Lexical analysis:
+PROCEDURE | procedure | 70
+ID | MyProc | 31
+SEMICOLON | ; | 32
+VAR | var | 14
+ID | x | 93
+COMMA | , | 17
+ID | y | 94
+COLON | : | 31
+INTEGER | integer | 7
+SEMICOLON | ; | 32
+ID | c | 72
+COLON | : | 31
+CHAR | char | 39
+SEMICOLON | ; | 32
+BEGIN | begin | 66
+ID | x | 93
+ASSIGN_OP | := | 84
+CONST | 2 | 23
+PLUS_OP | + | 16
+CONST | 33 | 6
+SEMICOLON | ; | 32
+END | end | 16
+SEMICOLON | ; | 32
+
+--- Hash Table Contents ---
+CONST | 33 | 6
+INTEGER | integer | 7
+VAR | var | 14
+END | end | 16
+PLUS_OP | + | 16
+COMMA | , | 17
+CONST | 2 | 23
+ID | MyProc | 31
+COLON | : | 31
+SEMICOLON | ; | 32
+CHAR | char | 39
+BEGIN | begin | 66
+PROCEDURE | procedure | 70
+ID | c | 72
+ASSIGN_OP | := | 84
+ID | x | 93
+ID | y | 94
+
+
+=== SYNTACTIC ANALYSIS ===
+Starting syntax analysis...
+
+Syntax analysis completed successfully!
+--- Abstract Syntax Tree (AST) ---
+Program [Line: 1]
+  Procedure [Line: 1]
+    Begin [Line: 1]
+      ProcedureName ('MyProc') [Line: 1]
+    Descriptions [Line: 2]
+      DescrList [Line: 3]
+        Descr [Line: 3]
+          VarList [Line: 3]
+            Identifier ('x') [Line: 3]
+            Identifier ('y') [Line: 3]
+          Type ('integer') [Line: 3]
+        Descr [Line: 4]
+          VarList [Line: 4]
+            Identifier ('c') [Line: 4]
+          Type ('char') [Line: 4]
+    Operators [Line: 6]
+      Op [Line: 6]
+        Identifier ('x') [Line: 6]
+        NumExpr [Line: 6]
+          BinaryOperator ('+') [Line: 6]
+            SimpleNumExpr [Line: 6]
+              IntegerConstant ('2') [Line: 6]
+            SimpleNumExpr [Line: 6]
+              IntegerConstant ('33') [Line: 6]
+    End [Line: 7]
+
+=== SEMANTIC ANALYSIS ===
+Starting semantic analysis...
+
+Semantic analysis completed successfully!
+
+--- REVERSE POLISH NOTATION (RPN) ---
+PROGRAM MyProc ; VAR x , y : INTEGER ; c : CHAR ; BEGIN 2 33 + x := ;  END MyProc .
+
+--- SYMBOL TABLE ---
+Name: x | Type: integer | Line: 3
+Name: y | Type: integer | Line: 3
+Name: c | Type: char | Line: 4
+=======================
+
+Syntactic analysis process completed.

@@ -1,0 +1,7 @@
+procedure MyProc;
+var
+    x, y : integer;
+    c : char;
+begin
+    x := 2 + 33 ;
+end;
